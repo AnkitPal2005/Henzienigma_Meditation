@@ -1,17 +1,12 @@
 /* =========================================================
-   Ananta — interactions
-   Cloud intro · scroll-driven scene wipes · menu · ink page
-   transitions · FAQ accordion · ambient sound
+   Henzienigma — site interactions
+   Intro video + chakras · menu (home) · page transitions ·
+   About page · FAQ · booking form · breathing exercise · sound
    ========================================================= */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const rand = (a, b) => a + Math.random() * (b - a);
 
-/* ---------- images ---------- */
-const IMG = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
-$$("img[data-img]").forEach((img) => {
-  img.src = IMG(img.dataset.img, img.closest(".mn-orb") ? 900 : 2200);
-});
 
 /* =========================================================
    BACKGROUND SOUND — assets/audio/meditation-tone.mp3
@@ -94,6 +89,54 @@ function introMotes() {
   }
 }
 
+/* ---------- the seven chakras along the spine ----------
+   Placed in the video's own 1920x1080 space (the box copies object-fit:cover),
+   so they stay on the figure at any screen size and ride the ENTER zoom. */
+const CHAKRAS = [ // [name, colour, petals, y% of frame]
+  ["Muladhara", "#ff3b30", 4, 80.5], ["Svadhisthana", "#ff8a1f", 6, 74.6], ["Manipura", "#ffd21f", 10, 68.4],
+  ["Anahata", "#3ddc6a", 12, 61.2], ["Vishuddha", "#27b4ff", 16, 47.6], ["Ajna", "#5b5bff", 2, 39.6], ["Sahasrara", "#c45bff", 24, 34.2],
+];
+const ckBox = $(".ck-box");
+function petalPath(n) {
+  const w = n === 2 ? 15 : Math.max(3.2, 26 / Math.sqrt(n)), out = n === 2 ? 44 : n > 16 ? 33 : 37;
+  const one = `M0,-17 C${w},-21 ${w * 0.8},${-out + 6} 0,${-out} C${-w * 0.8},${-out + 6} ${-w},-21 0,-17Z`;
+  return Array.from({ length: n }, (_, k) => `<path d="${one}" transform="rotate(${(360 / n) * k + (n === 2 ? 90 : 0)})"/>`).join("");
+}
+const ckEls = ckBox ? CHAKRAS.map(([name, c, n, y], i) => {
+  const el = document.createElement("div");
+  el.className = "ck" + (i === 6 ? " ck-crown" : "");
+  el.style.cssText = `--c:${c};top:${y}%`;
+  el.title = name;
+  el.innerHTML = `<svg viewBox="-50 -50 100 100"><g class="ck-pet">${petalPath(n)}</g><circle class="ck-ring" r="15"/><circle class="ck-in" r="9"/></svg><b></b><s></s>`;
+  ckBox.appendChild(el);
+  return el;
+}) : [];
+function placeChakras() {
+  if (!ckBox) return;
+  const W = innerWidth, H = innerHeight, k = Math.max(W / 1920, H / 1080), w = 1920 * k, h = 1080 * k;
+  Object.assign(ckBox.style, { width: w + "px", height: h + "px", left: (W - w) * 0.494 + "px", top: (H - h) * 0.6 + "px" });
+}
+placeChakras(); addEventListener("resize", placeChakras);
+gsap.set(ckEls, { scale: 0, autoAlpha: 0 });
+gsap.set(".ck-beam", { scaleY: 0 });
+function chakrasRise() {
+  if (!ckEls.length) return;
+  const RISE = 3.4, top = CHAKRAS[6][3], bot = CHAKRAS[0][3];
+  const tl = gsap.timeline();
+  tl.to(".ck-beam", { scaleY: 1, duration: RISE, ease: "none" }, 0);
+  ckEls.forEach((el, i) => {
+    const at = (RISE * (bot - CHAKRAS[i][3])) / (bot - top);
+    tl.to(el, { scale: 1, autoAlpha: 1, duration: 0.9, ease: "back.out(2.4)" }, at)
+      .fromTo($("s", el), { scale: 0.4, opacity: 0.9 }, { scale: 3.4, opacity: 0, duration: 1.3, ease: "power2.out" }, at)
+      .add(() => {
+        gsap.to($("b", el), { scale: 1.35, opacity: 0.75, duration: 1.7, yoyo: true, repeat: -1, ease: "sine.inOut" });
+        gsap.to($(".ck-pet", el), { rotation: i % 2 ? -360 : 360, svgOrigin: "0 0", duration: 40 + i * 6, repeat: -1, ease: "none" });
+      }, at + 0.6);
+  });
+  // when the crown opens, the whole column breathes once in white light
+  tl.to(".ck-beam", { opacity: 1, boxShadow: "0 0 22px 4px rgba(255,240,220,.8)", duration: 0.5, yoyo: true, repeat: 1 }, RISE + 0.2);
+}
+
 // teachings that softly cycle over the video
 const TEACH = [
   ["Letting Go", "You have missed the goal, when you start clinging onto things."],
@@ -110,155 +153,9 @@ function cycleTeach(i = 0) {
 }
 
 /* =========================================================
-   SCENE PARTICLES
-   ========================================================= */
-const BIRD = `<svg viewBox="0 0 60 30"><path d="M30 18 C22 6 10 4 0 8 C12 9 20 14 26 22 Z M30 18 C38 6 50 4 60 8 C48 9 40 14 34 22 Z"/><ellipse cx="30" cy="20" rx="5" ry="3"/></svg>`;
-const fxBuilders = {
-  birds(fx) {
-    for (let i = 0; i < 7; i++) {
-      const b = document.createElement("div");
-      b.className = "bird"; b.innerHTML = BIRD;
-      b.style.top = rand(4, 30) + "%"; b.style.width = rand(22, 46) + "px";
-      fx.appendChild(b);
-      gsap.fromTo(b, { x: rand(-200, -60), left: rand(-10, 60) + "%" }, { x: window.innerWidth * 0.6, y: rand(-80, 60), duration: rand(14, 24), repeat: -1, ease: "none", delay: -rand(0, 20) });
-      gsap.to(b.querySelector("svg"), { scaleY: 0.35, duration: rand(0.25, 0.4), repeat: -1, yoyo: true, ease: "sine.inOut" });
-    }
-  },
-  papers(fx) {
-    for (let i = 0; i < 12; i++) {
-      const s = document.createElement("div");
-      s.className = "paper-sheet";
-      const sc = rand(0.5, 1.3);
-      s.style.left = rand(0, 100) + "%";
-      fx.appendChild(s);
-      gsap.fromTo(s, { y: window.innerHeight + 100, rotation: rand(-60, 60), scale: sc, rotationX: 0 },
-        { y: -160, x: rand(-200, 200), rotation: rand(-360, 360), rotationX: rand(180, 540), duration: rand(9, 16), repeat: -1, ease: "none", delay: -rand(0, 16) });
-    }
-  },
-  sea(fx) {
-    for (let i = 0; i < 5; i++) {
-      const r = document.createElement("div");
-      r.className = "ray"; r.style.left = 15 + i * 16 + "%";
-      fx.appendChild(r);
-      gsap.fromTo(r, { rotation: rand(-14, -4), opacity: rand(0.3, 0.7) }, { rotation: rand(4, 14), opacity: rand(0.6, 1), duration: rand(4, 7), repeat: -1, yoyo: true, ease: "sine.inOut" });
-    }
-    for (let i = 0; i < 26; i++) {
-      const b = document.createElement("div");
-      const s = rand(4, 16);
-      b.className = "bubble"; b.style.cssText = `width:${s}px;height:${s}px;left:${rand(0, 100)}%;`;
-      fx.appendChild(b);
-      gsap.fromTo(b, { y: window.innerHeight + 30 }, { y: -40, x: `+=${rand(-40, 40)}`, duration: rand(6, 14), repeat: -1, ease: "none", delay: -rand(0, 14) });
-    }
-  },
-  dust(fx) {
-    for (let i = 0; i < 40; i++) {
-      const m = document.createElement("div");
-      m.className = "mote";
-      m.style.left = rand(0, 100) + "%"; m.style.top = rand(0, 100) + "%";
-      fx.appendChild(m);
-      gsap.to(m, { x: rand(-80, 80), y: rand(-80, 80), opacity: rand(0.1, 0.9), duration: rand(4, 9), repeat: -1, yoyo: true, ease: "sine.inOut" });
-    }
-  },
-};
-const scenes = $$(".scene");
-scenes.forEach((s) => fxBuilders[s.dataset.fx]($(".fx", s)));
-
-/* =========================================================
-   SCENE NAVIGATION (wipe with a soft feathered edge)
-   ========================================================= */
-let cur = 0, busy = false;
-scenes[0].classList.add("current");
-const hudNum = $(".hud-count b"), hudBar = $(".hud-bar i");
-
-function showLabel(scene, delay = 0.2) {
-  gsap.fromTo($(".label", scene), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.9, delay, ease: "power3.out" });
-  gsap.fromTo($(".quote", scene), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1.2, delay: delay + 0.25, ease: "power3.out" });
-  const pt = $(".portrait", scene);
-  if (pt) gsap.fromTo(pt, { autoAlpha: 0, y: 60, rotation: 12 }, { autoAlpha: 1, y: 0, rotation: 4, duration: 1.4, delay: delay + 0.1, ease: "expo.out" });
-}
-function updateHud() {
-  hudNum.textContent = cur + 1;
-  hudBar.style.transform = `scaleX(${(cur + 1) / scenes.length})`;
-}
-
-function goTo(i, dir = 1, instant = false) {
-  i = (i + scenes.length) % scenes.length;
-  if (busy || i === cur) return;
-  const out = scenes[cur], inc = scenes[i];
-  cur = i;
-  updateHud();
-
-  if (instant) {
-    out.classList.remove("current");
-    inc.classList.add("current");
-    gsap.set([$(".label", out), $(".quote", out), $(".portrait", out)].filter(Boolean), { autoAlpha: 0 });
-    showLabel(inc, 0.4);
-    return;
-  }
-
-  busy = true;
-  gsap.to([$(".label", out), $(".quote", out), $(".portrait", out)].filter(Boolean), { autoAlpha: 0, y: -10, duration: 0.4 });
-  inc.classList.add("incoming");
-  const fromLeft = dir < 0;
-  // left reveal uses mirrored gradient
-  inc.style.webkitMaskImage = inc.style.maskImage = fromLeft
-    ? "linear-gradient(270deg, transparent 0%, transparent 42%, #000 58%, #000 100%)" : "";
-
-  const tl = gsap.timeline({
-    onComplete() {
-      out.classList.remove("current");
-      inc.classList.remove("incoming");
-      inc.classList.add("current");
-      inc.style.webkitMaskImage = inc.style.maskImage = "";
-      gsap.set(inc, { "--mp": "100%" });
-      gsap.set($(".scene-bg", out), { xPercent: 0, scale: 1 });
-      busy = false;
-    },
-  });
-  tl.fromTo(inc, { "--mp": fromLeft ? "100%" : "0%" }, { "--mp": fromLeft ? "0%" : "100%", duration: 1.7, ease: "power2.inOut" }, 0)
-    .fromTo($(".scene-bg", inc), { xPercent: dir * 6, scale: 1.12 }, { xPercent: 0, scale: 1, duration: 1.9, ease: "power3.out" }, 0)
-    .to($(".scene-bg", out), { xPercent: -dir * 5, duration: 1.7, ease: "power2.inOut" }, 0)
-    .add(() => showLabel(inc, 0), 1.2);
-}
-
-/* wheel / touch / keys */
-let wheelAcc = 0, wheelTimer;
-window.addEventListener("wheel", (e) => {
-  if (!homeInteractive()) return;
-  wheelAcc += e.deltaY;
-  clearTimeout(wheelTimer);
-  wheelTimer = setTimeout(() => (wheelAcc = 0), 180);
-  if (Math.abs(wheelAcc) > 40 && !busy) {
-    goTo(cur + Math.sign(wheelAcc), Math.sign(wheelAcc));
-    wheelAcc = 0;
-  }
-}, { passive: true });
-let ty = null;
-window.addEventListener("touchstart", (e) => (ty = e.touches[0].clientY), { passive: true });
-window.addEventListener("touchend", (e) => {
-  if (ty === null || !homeInteractive()) return;
-  const d = ty - e.changedTouches[0].clientY;
-  if (Math.abs(d) > 50) goTo(cur + Math.sign(d), Math.sign(d));
-  ty = null;
-});
-window.addEventListener("keydown", (e) => {
-  if (!homeInteractive()) return;
-  if (["ArrowDown", "ArrowRight", "PageDown", " "].includes(e.key)) goTo(cur + 1, 1);
-  if (["ArrowUp", "ArrowLeft", "PageUp"].includes(e.key)) goTo(cur - 1, -1);
-});
-
-/* mouse parallax on the active scene */
-window.addEventListener("mousemove", (e) => {
-  const mx = e.clientX / innerWidth - 0.5, my = e.clientY / innerHeight - 0.5;
-  gsap.to($(".scene.current .scene-bg"), { x: -mx * 30, y: -my * 20, duration: 1.4, ease: "power3.out", overwrite: "auto" });
-  gsap.to($(".scene.current .label"), { x: mx * 12, duration: 1.4, ease: "power3.out", overwrite: false });
-});
-
-/* =========================================================
    INTRO
    ========================================================= */
 let entered = false;
-const homeInteractive = () => entered && route() === "home" && !menuOpen;
 
 gsap.set(".iv-wrap", { opacity: 0, scale: 1.14 });
 gsap.set(".iv-shade", { opacity: 0 });
@@ -269,7 +166,7 @@ gsap.set(".teach > *", { autoAlpha: 0 });
 const loadCount = { v: 0 };
 const imgReady = (img) => (img.complete && img.naturalWidth) ? Promise.resolve() : new Promise((r) => { img.onload = img.onerror = r; });
 const assetsReady = Promise.race([
-  Promise.all([document.fonts.ready, imgReady($(".scene .scene-bg img")),
+  Promise.all([document.fonts.ready, imgReady($(".mn-pic")),
     new Promise((r) => (!introVid || introVid.readyState >= 3) ? r() : introVid.addEventListener("canplay", r, { once: true }))]),
   new Promise((r) => setTimeout(r, 6000)), // never wait forever on a slow network
 ]);
@@ -285,6 +182,7 @@ gsap.to(loadCount, {
 function introIn() {
   introVid?.play?.().catch(() => {});
   introMotes();
+  gsap.delayedCall(1.4, chakrasRise);
   gsap.delayedCall(0.8, () => (introReady = true));
   gsap.timeline()
     .to("#loader", { autoAlpha: 0, duration: 0.6, onComplete: () => $("#loader").remove() })
@@ -317,27 +215,27 @@ $(".enter").addEventListener("click", () => {
       $("#intro").remove();
       entered = true;
       showWa();
-      if (route() !== "home") showPage(route());
     },
   });
+  const toHome = route() === "home";
   tl.to([".enter", ".enter-hint", ".teach", ".intro-top"], { autoAlpha: 0, y: -14, duration: 0.6, stagger: 0.06, ease: "power2.in" })
-    .set("#home", { visibility: "visible" }, 0)
-    .add(() => $("#home").classList.add("active"), 0)
+    // the chakras flare as we dive
+    .to(".ck b", { scale: 1.9, opacity: 1, duration: 0.8, ease: "power2.out", overwrite: true }, 0)
     // dive into the light at the heart …
     .to(".iv-wrap", { scale: 3.2, x: 0, y: 0, duration: 2.1, ease: "power3.in" }, 0.1)
     .to(".iv-shade", { opacity: 0, duration: 1.2 }, 0.2)
     .to(".iv-motes", { opacity: 0, duration: 0.8 }, 0.2)
+    .set(".flash", { opacity: 1 }, 0.8)
     .fromTo(".flash", { "--fr": "0vmax" }, { "--fr": "150vmax", duration: 1.5, ease: "power2.in" }, 0.8)
     // … which softens away to reveal the first scene
     .set("#intro", { background: "transparent" }, 2.2)
     .set(["#intro > :not(.flash)"], { visibility: "hidden" }, 2.2)
     .add(() => introVid?.pause(), 2.2)
     .to("#intro", { opacity: 0, duration: 1.4, ease: "sine.out" }, 2.2)
-    .fromTo(".scene.current .scene-bg", { scale: 1.22, filter: "brightness(1.35) saturate(.7)" }, { scale: 1, filter: "brightness(1) saturate(1)", duration: 2.6, ease: "power3.out" }, 2.1)
+    // home is the menu: it opens as a circle growing out of the heart light
+    .add(() => { syncHome(); toHome ? openMenu({ x: innerWidth * 0.494, y: innerHeight * 0.614 }) : showPage(route()); }, 1.9)
     .add(() => document.body.classList.remove("in-intro"), 2.6)
-    .to(".hdr", { opacity: 1, duration: 1 }, 2.6)
-    .to(".hud", { opacity: 1, duration: 1 }, 2.8)
-    .add(() => showLabel(scenes[0], 0), 2.9);
+    .to(".hdr", { opacity: 1, duration: 1 }, 2.6);
 });
 
 /* =========================================================
@@ -398,9 +296,6 @@ function showPage(name) {
     });
   }
 
-  if (name === "home") {
-    showLabel(scenes[cur], 0.3);
-  }
   if (name === "faq") {
     gsap.from(".faq-side .script", { autoAlpha: 0, x: -30, duration: 1.2, delay: 0.3, ease: "power3.out" });
     gsap.from(splitChars($(".faq-side .mega")), { yPercent: 60, autoAlpha: 0, duration: 1.2, stagger: 0.07, delay: 0.35, ease: "expo.out" });
@@ -424,9 +319,19 @@ function showPage(name) {
 window.addEventListener("hashchange", () => {
   if (!entered) return;
   // From the (black) menu, a black ink wipe reads as a blink — dissolve the menu instead.
+  syncHome();
+  if (route() === "home") {
+    if (!menuOpen) openMenu();
+    return;
+  }
   if (menuOpen) return menuToPage();
   showPage(route());
 });
+// the menu is the home page: no CLOSE there, and nothing needs to stay rendered behind it
+function syncHome() { document.body.classList.toggle("on-home", route() === "home"); }
+function clearPagesBehindMenu() {
+  if (route() === "home" && menuOpen) $$(".page.active").forEach((p) => p.classList.remove("active"));
+}
 
 function menuToPage() {
   menuOpen = false;
@@ -444,7 +349,7 @@ $$("[data-link]").forEach((a) =>
   a.addEventListener("click", (e) => {
     if (a.getAttribute("href") === location.hash || (a.getAttribute("href") === "#/" && route() === "home")) {
       e.preventDefault();
-      if (menuOpen) closeMenu();
+      if (menuOpen && route() !== "home") closeMenu();
     }
   })
 );
@@ -455,29 +360,30 @@ $$("[data-link]").forEach((a) =>
 let menuOpen = false;
 const menu = $("#menu");
 // the menu opens as a circle of light growing out of the MENU button
-function menuOrigin() {
+function menuOrigin(pt) {
   const r = $(".menu-btn").getBoundingClientRect();
-  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const x = pt ? pt.x : r.left + r.width / 2, y = pt ? pt.y : r.top + r.height / 2;
   menu.style.setProperty("--cx", x + "px"); menu.style.setProperty("--cy", y + "px");
   return Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
 }
-function openMenu() {
+function openMenu(pt) {
   menuOpen = true;
   document.body.classList.add("menu-open");
   $(".mb-txt").textContent = "CLOSE";
   $(".hdr").classList.remove("on-paper");
   setMenuItem(0);
-  const far = menuOrigin();
+  const far = menuOrigin(pt);
   gsap.killTweensOf(menu);
-  gsap.timeline()
+  gsap.timeline({ onComplete: clearPagesBehindMenu })
     .set(menu, { autoAlpha: 1, "--r": "0px" })
-    .to(menu, { "--r": far + "px", duration: 1.1, ease: "power3.inOut" })
+    .to(menu, { "--r": far + "px", duration: pt ? 1.4 : 1.1, ease: pt ? "power2.inOut" : "power3.inOut" })
     .fromTo(".mn-line", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.07, ease: "expo.out" }, 0.45)
     .fromTo(".mn-no", { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.07 }, 0.6)
     .fromTo(".mn-visual", { scale: 0.85, autoAlpha: 0, rotate: -20 }, { scale: 1, autoAlpha: 1, rotate: 0, duration: 1.4, ease: "expo.out" }, 0.5)
     .fromTo([".mn-small", ".mn-foot"], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.9);
 }
 function closeMenu(instant = false) {
+  if (route() === "home") return; // the menu IS the home page
   menuOpen = false;
   document.body.classList.remove("menu-open");
   $(".mb-txt").textContent = "MENU";
@@ -691,28 +597,51 @@ $(".book-form").addEventListener("submit", async (e) => {
 /* ---------- WhatsApp button: shown once the site is entered ---------- */
 const showWa = () => gsap.to(".wa", { autoAlpha: 1, duration: 0.8, delay: 1 });
 
-/* ---------- breathing exercise (in 4 · hold 4 · out 6) ---------- */
+/* ---------- breathing exercise (in 4 · hold 4 · out 6) ----------
+   the orb, glow and lotus petals swell together; ripples go out on each
+   in-breath; the gold ring traces how much of the session is left */
 const breathe = (() => {
   const orb = $(".br-orb"), label = $(".br-label b"), count = $(".br-count"), time = $(".br-time"), go = $(".br-go");
   if (!orb) return { stop() {} };
-  let mins = 1, tl = null, ticker = null, endAt = 0;
+  // twelve lotus petals around the orb
+  $(".br-petal-g").innerHTML = Array.from({ length: 12 }, (_, i) =>
+    `<path transform="rotate(${i * 30})" d="M0,-44 C16,-58 16,-84 0,-98 C-16,-84 -16,-58 0,-44Z" />`).join("");
+  const petals = $(".br-petals"), glow = $(".br-glow"), bar = $(".br-progress .bar"), steps = $$(".br-steps span"), ripples = $$(".br-ripple");
+  let mins = 1, tl = null, ticker = null, endAt = 0, prog = null;
   const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, "0")}`;
-  const phase = (name, dur, scale) => (t) => t
-    .add(() => { label.textContent = name; })
-    .to(orb, { scale, duration: dur, ease: "sine.inOut",
-      onUpdate() { count.textContent = Math.max(1, Math.ceil(dur - this.time())); } });
+  // idle: the orb breathes softly on its own, petals turn slowly
+  const idle = gsap.timeline({ repeat: -1, yoyo: true })
+    .to(orb, { scale: 0.41, duration: 3, ease: "sine.inOut" }, 0)
+    .to(petals, { scale: 0.6, duration: 3, ease: "sine.inOut" }, 0);
+  const spin = gsap.to(petals, { rotate: 360, duration: 90, repeat: -1, ease: "none" });
+  const BIG = { orb: 0.6, petals: 1, glow: 1.3 }, SMALL = { orb: 0.36, petals: 0.52, glow: 0.6 };
+  const phase = (t, i, name, dur, size) => t
+    .add(() => {
+      label.textContent = name;
+      steps.forEach((s, k) => s.classList.toggle("on", k === i));
+      if (i === 0) ripples.forEach((r, k) => gsap.fromTo(r, { scale: 0.9, opacity: 0.7 }, { scale: 2.1, opacity: 0, duration: 3.2, delay: k * 0.5, ease: "sine.out" }));
+    })
+    .to(orb, { scale: size.orb, duration: dur, ease: "sine.inOut", onUpdate() { count.textContent = Math.max(1, Math.ceil(dur - this.time())); } })
+    .to(petals, { scale: size.petals, duration: dur, ease: "sine.inOut" }, "<")
+    .to(glow, { scale: size.glow, opacity: size === BIG ? 1 : 0.6, duration: dur, ease: "sine.inOut" }, "<");
   function stop(done = false) {
-    tl?.kill(); tl = null; clearInterval(ticker);
-    go.textContent = "BEGIN";
-    gsap.to(orb, { scale: 0.45, duration: 1.2, ease: "sine.inOut" });
+    tl?.kill(); tl = null; prog?.kill(); clearInterval(ticker);
+    go.textContent = "BEGIN"; go.classList.remove("running");
+    steps.forEach((s) => s.classList.remove("on"));
+    gsap.to(orb, { scale: SMALL.orb, duration: 1.2, ease: "sine.inOut", onComplete: () => idle.restart() });
+    gsap.to(petals, { scale: SMALL.petals, duration: 1.2 });
+    gsap.to(glow, { scale: SMALL.glow, opacity: 1, duration: 1.2 });
+    gsap.to(bar, { strokeDashoffset: done ? 0 : 1, duration: done ? 0.3 : 0.8 });
     label.textContent = done ? "Well done" : "Ready"; count.textContent = done ? "Carry this calm with you" : "";
     time.textContent = fmt(mins * 60);
   }
   function start() {
+    idle.pause();
     tl = gsap.timeline({ repeat: -1 });
-    [phase("Breathe in", 4, 1), phase("Hold", 4, 1), phase("Breathe out", 6, 0.45)].forEach((ph) => ph(tl));
+    phase(tl, 0, "Breathe in", 4, BIG); phase(tl, 1, "Hold", 4, BIG); phase(tl, 2, "Breathe out", 6, SMALL);
     endAt = Date.now() + mins * 60000;
-    go.textContent = "STOP";
+    prog = gsap.fromTo(bar, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: mins * 60, ease: "none" });
+    go.textContent = "STOP"; go.classList.add("running");
     ticker = setInterval(() => {
       const left = Math.round((endAt - Date.now()) / 1000);
       time.textContent = fmt(left);
@@ -727,6 +656,3 @@ const breathe = (() => {
   return { stop: () => tl && stop() };
 })();
 addEventListener("hashchange", () => route() !== "meditation" && breathe.stop());
-
-/* ---------- start ---------- */
-updateHud();
