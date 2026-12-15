@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Henzienigma — Your life of Meditation</title>
+  <meta name="description" content="Henzienigma meditation centre, Ludhiana — free weekly meditation sessions, personal counselling & healing, and the Henzienigma School of Education." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Instrument+Serif&family=Inter:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SVG filter: ink smoke -->
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="inky" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006" numOctaves="4" seed="9" result="n" />
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="160" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+  </svg>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader"><span class="ld-num">0</span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="hdr">
+    <div class="hdr-l">
+      <a href="#/" class="brand" data-link>HENZIENIGMA</a>
+      <button class="sound" aria-label="Toggle sound"><i></i><i></i><i></i><i></i></button>
+    </div>
+    <nav class="hdr-nav">
+      <a href="#/about" data-link>About Henzi</a>
+      <a href="#/meditation" data-link>Meditation</a>
+      <a href="#/cause" data-link>Social Cause</a>
+      <a href="#/faq" data-link>FAQ</a>
+      <a href="#/contact" data-link>Contact</a>
+      <div class="credits">
+        <button>Credits</button>
+        <ul class="credits-list">
+          <li><b>WottaCore Digital Solution</b> — Design &amp; Development</li>
+        </ul>
+      </div>
+    </nav>
+    <div class="hdr-r">
+      <a href="#/book" class="book-btn" data-link>BOOK A SESSION</a>
+      <button class="menu-btn"><span class="mb-txt">MENU</span><span class="mb-ico"><i></i><i></i></span></button>
+    </div>
+  </header>
+
+  <!-- ============ INTRO (orbit) ============ -->
+  <section id="intro">
+    <div class="iv-wrap">
+      <video class="iv" src="assets/intro/meditate.mp4" poster="assets/intro/poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+    </div>
+    <div class="iv-shade"></div>
+    <div class="iv-motes"></div>
+
+    <div class="intro-top"><span>Your life of Meditation with</span><b>HENZIENIGMA</b></div>
+    <div class="teach"><h4></h4><p></p></div>
+    <button class="enter">ENTER</button>
+    <button class="i-sound" aria-label="Toggle sound"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="lbl">Tap for sound</span></button>
+    <div class="flash"></div>
+  </section>
+
+  <!-- ============ HOME (scenes) ============ -->
+  <main id="home" class="page">
+    <div class="scene" data-fx="birds" style="--lx:6%;--ly:44%">
+      <div class="scene-bg"><img data-img="1502082553048-f009c37129b9" alt="" /></div>
+      <div class="scene-tint t-warm"></div>
+      <div class="fx"></div>
+      <a class="label" href="#/meditation" data-link><small>EXPLORE</small><b>Meditation</b></a>
+      <p class="quote"><span>Real Self</span>“Meditation is a technique to make you aware of your real self.”</p>
+    </div>
+    <div class="scene" data-fx="papers" style="--lx:14%;--ly:32%">
+      <div class="scene-bg"><img data-img="1532012197267-da84d127e765" alt="" /></div>
+      <div class="scene-tint t-amber"></div>
+      <div class="fx"></div>
+      <a class="label" href="#/about" data-link><small>ABOUT</small><b>Henzi</b></a>
+      <a class="portrait" href="#/about" data-link><img src="assets/henzi/h7.jpg" alt="Henzi" /><span>Henzi</span></a>
+      <p class="quote"><span>Be Alert</span>“Each moment has to be taken as if the last one. Only then you will become fully alert.”</p>
+    </div>
+    <div class="scene" data-fx="dust" style="--lx:60%;--ly:22%">
+      <div class="scene-bg"><img src="assets/healing.jpg" alt="A man meditating on a fallen tree by a forest stream" /></div>
+      <div class="scene-tint t-leaf"></div>
+      <div class="fx"></div>
+      <a class="label" href="#/book" data-link><small>EXPLORE</small><b>Healing</b></a>
+      <p class="quote"><span>The Present</span>“Live in the world but don’t let the past or the future stand in between you and the reality.”</p>
+    </div>
+    <div class="scene" data-fx="dust" style="--lx:10%;--ly:13%">
+      <div class="scene-bg"><img src="assets/cause-kids.jpg" alt="Smiling schoolchildren waving" /></div>
+      <div class="scene-tint t-plum"></div>
+      <div class="fx"></div>
+      <a class="label" href="#/cause" data-link><small>EXPLORE</small><b>Social Cause</b></a>
+      <p class="quote"><span>Letting Go</span>“You have missed the goal, when you start clinging onto things.”</p>
+    </div>
+
+    <div class="hud hud-l"><span class="hud-count"><b>1</b> / 4</span><span class="hud-bar"><i></i></span></div>
+    <div class="hud hud-r">SCROLL TO NAVIGATE</div>
+  </main>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="page paper">
+    <div class="pg">
+      <header class="pg-head">
+        <p class="script">About</p>
+        <h1 class="mega">Henzi</h1>
+      </header>
+
+      <div class="about-photos rv">
+        <figure class="ap ap-main"><img src="assets/henzi/h3.jpg" alt="Henzi" /></figure>
+        <figure class="ap ap-a"><img src="assets/henzi/h2.jpg" alt="Henzi meditating" /></figure>
+        <figure class="ap ap-b"><img src="assets/henzi/h4.jpg" alt="Henzi in the hills" /></figure>
+      </div>
+
+      <div class="pg-grid two">
+        <article class="rv">
+          <h3>A Seeker</h3>
+          <p>Born on 29 January 1985 and raised in Ludhiana, Punjab, Henzi is an industrialist by profession and was a deeply curious child. Years of searching, practice and solitude — and the grace of his gurus — shaped a long journey of self-discovery.</p>
+        </article>
+        <article class="rv">
+          <h3>A Spiritual Guide</h3>
+          <p>Today he serves others through workshops and meditation sessions — warm, full of humour, and always guiding people towards their own inner strength rather than making them dependent on him.</p>
+        </article>
+      </div>
+
+      <h2 class="sec-title rv">Glimpses of Henzi</h2>
+      <div class="gallery rv">
+        <img src="assets/henzi/h1.jpg" alt="" /><img src="assets/henzi/h5.jpg" alt="" /><img src="assets/henzi/h6.jpg" alt="" /><img src="assets/henzi/h8.jpg" alt="" /><img src="assets/henzi/h2.jpg" alt="" /><img src="assets/henzi/h7.jpg" alt="" />
+      </div>
+
+      <h2 class="sec-title rv">Grace of Gurus</h2>
+      <div class="pg-grid three">
+        <div class="card rv">
+          <small>1947 — 2008</small>
+          <h4>Anant Bir Ji</h4>
+          <p>Born in Bakhar village, Sargodha district. His teachings centred on truth, forgiveness and one God.</p>
+        </div>
+        <div class="card rv">
+          <small>1952 — 2007</small>
+          <h4>Guruji</h4>
+          <p>Nirmal Singh Ji Maharaj, born in Dugri, Sangrur, Punjab — remembered for love, forgiveness and selfless service.</p>
+        </div>
+        <div class="card rv">
+          <small>1970 — 1984</small>
+          <h4>Haidakhan Baba</h4>
+          <p>“Bhole Baba”, who appeared near Haidakhan, Uttarakhand. He taught that we are all one — seva, karma yoga and Nama Japa of “Aum Namah Shivaye”.</p>
+        </div>
+      </div>
+
+      <h2 class="sec-title rv">Words from seekers</h2>
+      <div class="pg-grid three">
+        <blockquote class="card quote-card rv">“The best place and the best teacher for self realization I have met in my life.”<cite>— Dr. Renu</cite></blockquote>
+        <blockquote class="card quote-card rv">“If you want to meet yourself, then come to Henzienigma.”<cite>— Jatinder Ji</cite></blockquote>
+        <blockquote class="card quote-card rv">“True place.. Must visit.”<cite>— Rhea</cite></blockquote>
+      </div>
+
+      <div class="pg-cta rv"><a href="#/book" class="box-btn" data-link>BOOK A SESSION</a><a href="#/meditation" class="text-link" data-link>Explore meditation →</a></div>
+    </div>
+  </section>
+
+  <!-- ============ MEDITATION ============ -->
+  <section id="meditation" class="page paper">
+    <div class="pg">
+      <header class="pg-head">
+        <p class="script">Your life of</p>
+        <h1 class="mega">Meditation</h1>
+      </header>
+
+      <div class="pg-grid two">
+        <article class="rv">
+          <h3>What is Meditation?</h3>
+          <p>Meditation is simply being aware — a state with no thoughts, no emotions and no actions. Who wants stress? Who doesn't want to be healthy, happy and relaxed? Henzienigma supports your meditation journey, enriches your experience of life and encourages personal insight.</p>
+        </article>
+        <article class="card highlight rv">
+          <small>EVERY WEEK · FREE OF COST</small>
+          <h4>Meditation Sessions</h4>
+          <p>A weekly follow-up session where different techniques are practised, followed by satsang and an open space to ask your questions.</p>
+          <a href="#/contact" class="text-link" data-link>Know about the next session →</a>
+        </article>
+      </div>
+
+      <h2 class="sec-title rv">Techniques</h2>
+      <div class="pg-grid two">
+        <div class="card rv">
+          <small>BEGINNER · 15 MINUTES</small>
+          <h4>Absolute Relaxation</h4>
+          <p>Mindful breathing. Sit comfortably for 10–15 minutes and simply follow your breath. When the mind wanders, bring it back gently and kindly. Begin with 15 minutes and build up over time.</p>
+        </div>
+        <div class="card rv">
+          <small>ADVANCED · 30 MINUTES</small>
+          <h4>Chitakash Meditation</h4>
+          <ol class="steps">
+            <li>Chant OM seven times.</li>
+            <li>Observe the breath.</li>
+            <li>Rest your focus at the third eye.</li>
+            <li>Chant AUM seven times.</li>
+            <li>Visualise a golden light.</li>
+            <li>End with gratitude.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h2 class="sec-title rv">Benefits</h2>
+      <div class="pills rv">
+        <span>Reduces stress</span><span>Controls anxiety</span><span>Promotes emotional health</span><span>Enhances self-awareness</span><span>Lengthens attention span</span><span>May reduce age-related memory loss</span><span>Generates kindness</span><span>May help fight addictions</span><span>Improves sleep</span>
+      </div>
+
+      <h2 class="sec-title rv">Glimpses of Our Sessions</h2>
+      <div class="gallery sq rv">
+        <img src="assets/sessions/s1.jpg" alt="" /><img src="assets/sessions/s2.jpg" alt="" /><img src="assets/sessions/s3.jpg" alt="" /><img src="assets/sessions/s4.jpg" alt="" /><img src="assets/sessions/s5.jpg" alt="" /><img src="assets/sessions/s6.jpg" alt="" />
+      </div>
+
+      <div class="pg-cta rv"><a href="#/book" class="box-btn" data-link>JOIN US NOW</a><a href="#/faq" class="text-link" data-link>Read the FAQs →</a></div>
+    </div>
+  </section>
+
+  <!-- ============ SOCIAL CAUSE ============ -->
+  <section id="cause" class="page paper">
+    <div class="pg">
+      <header class="pg-head">
+        <p class="script">Henzienigma School of Education</p>
+        <h1 class="mega">Social Cause</h1>
+      </header>
+      <figure class="banner rv"><img src="assets/cause.jpg" alt="Children at the Henzienigma School of Education" /></figure>
+      <div class="pg-grid two">
+        <article class="rv">
+          <h3>Free education for every child</h3>
+          <p>An NGO initiative of Henzienigma that gives free elementary education — classes up to 5th standard — to underprivileged children, right here at the centre in Ludhiana.</p>
+        </article>
+        <article class="card highlight rv">
+          <small>HOW YOU CAN HELP</small>
+          <h4>Refer a child, or lend a hand</h4>
+          <p>Know a child who needs schooling? Want to teach, donate or volunteer? We would love to hear from you.</p>
+          <a href="#/contact" class="text-link" data-link>Get in touch →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BOOK ============ -->
+  <section id="book" class="page paper">
+    <div class="pg">
+      <header class="pg-head">
+        <p class="script">Personal Counselling &amp; Healing</p>
+        <h1 class="mega">Book a Session</h1>
+      </header>
+      <div class="pg-grid two">
+        <article class="rv">
+          <h3>Help for the whole of life</h3>
+          <p>One-to-one sessions for anger, depression, anxiety, bodily issues, marriage, parenting and other life challenges — and for setting goals that matter.</p>
+          <ul class="facts">
+            <li><b>₹1500</b> per session, payable at the centre</li>
+            <li><b>Every Saturday</b> of the month</li>
+            <li><b>Henzienigma</b>, Basant Avenue, Dugri, Ludhiana</li>
+          </ul>
+        </article>
+        <form class="card book-form rv">
+          <small>CHOOSE A TIME SLOT</small>
+          <div class="slots">
+            <button type="button" class="slot on">12:30 – 1:30 PM</button>
+            <button type="button" class="slot">2:00 – 3:00 PM</button>
+            <button type="button" class="slot">3:30 – 4:30 PM</button>
+          </div>
+          <label>Your name<input name="name" required /></label>
+          <label>Phone<input name="phone" type="tel" required /></label>
+          <label>Preferred Saturday<input name="date" type="date" /></label>
+          <label>What would you like help with?<textarea name="msg" rows="3"></textarea></label>
+          <button class="box-btn" type="submit">SEND REQUEST</button>
+          <p class="form-note">This opens your email app with the details filled in, addressed to info@henzienigma.com.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="page paper">
+    <div class="faq-wrap">
+      <aside class="faq-side">
+        <p class="script">Frequently asked questions</p>
+        <h1 class="mega">FAQs</h1>
+        <p class="faq-note">Stay in touch for general requests</p>
+        <a href="#/contact" class="box-btn" data-link>CONTACT US</a>
+      </aside>
+      <div class="faq-rule"></div>
+      <div class="faq-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="page paper">
+    <div class="contact-wrap">
+      <p class="script c-script">Come, sit with us</p>
+      <h1 class="mega c-mega">Contact</h1>
+      <div class="c-grid">
+        <div class="rv"><small>VISIT</small><p>#811, Basant Avenue, Farmhouse Road,<br />near Ramji Karyana Store, Dugri,<br />Ludhiana, Punjab</p>
+          <a class="text-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Basant+Avenue+Dugri+Ludhiana">Open in Maps →</a></div>
+        <div class="rv"><small>WRITE</small><p><a href="mailto:info@henzienigma.com">info@henzienigma.com</a></p>
+          <small>CALL</small><p><a href="tel:+919815375455">+91 98153 75455</a></p></div>
+        <div class="rv"><small>FOLLOW</small>
+          <p><a target="_blank" rel="noopener" href="https://www.facebook.com/Henzienigma-762521070512313/">Facebook page</a><br />
+          <a target="_blank" rel="noopener" href="https://www.facebook.com/groups/370632666781822/">Facebook community group</a></p></div>
+      </div>
+      <div class="c-links rv">
+        <a href="#/book" class="box-btn" data-link>BOOK A SESSION</a>
+        <span class="c-foot">© Henzienigma. All rights reserved.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <div id="menu">
+    <div class="m-cols">
+      <a class="m-col" href="#/meditation" data-link><div class="m-fig"><img data-img="1502082553048-f009c37129b9" alt="" /></div><small>Guided</small><b>Meditation</b><span class="m-num">1</span><span class="m-line"></span></a>
+      <a class="m-col" href="#/about" data-link><div class="m-fig"><img src="assets/henzi/h7.jpg" alt="Henzi" style="object-position:50% 20%" /></div><small>About</small><b>Henzi</b><span class="m-num">2</span><span class="m-line"></span></a>
+      <a class="m-col" href="#/book" data-link><div class="m-fig"><img src="assets/healing-sm.jpg" alt="" /></div><small>Personal</small><b>Healing</b><span class="m-num">3</span><span class="m-line"></span></a>
+      <a class="m-col" href="#/cause" data-link><div class="m-fig"><img src="assets/cause-kids-sm.jpg" alt="" /></div><small>Social</small><b>Cause</b><span class="m-num">4</span><span class="m-line"></span></a>
+    </div>
+  </div>
+
+  <!-- ============ INK TRANSITION ============ -->
+  <div id="ink"><div class="ink-blobs"></div><div class="ink-solid"></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
