@@ -60,6 +60,7 @@
     <div class="intro-top"><span>Your life of Meditation with</span><b>HENZIENIGMA</b></div>
     <div class="teach"><h4></h4><p></p></div>
     <button class="enter">ENTER</button>
+    <p class="enter-hint">or press any key</p>
     <button class="i-sound" aria-label="Toggle sound"><span class="eq"><i></i><i></i><i></i><i></i></span><span class="lbl">Tap for sound</span></button>
     <div class="flash"></div>
   </section>
@@ -102,47 +103,72 @@
 
   <!-- ============ ABOUT ============ -->
   <section id="about" class="page paper">
-    <div class="pg">
-      <header class="pg-head">
+    <!-- hero: a deck of polaroids deals out around the name -->
+    <div class="ab-hero">
+      <div class="ab-deck">
+        <figure class="pol pol-1" data-cap="Stillness"><img src="assets/henzi/h1.jpg" alt="Henzi meditating with eyes closed" /><figcaption>Stillness</figcaption></figure>
+        <figure class="pol pol-2" data-cap="Behind the lens"><img src="assets/henzi/h3.jpg" alt="Henzi with a camera" /><figcaption>Behind the lens</figcaption></figure>
+        <figure class="pol pol-3" data-cap="Celebration"><img src="assets/henzi/h6.jpg" alt="Henzi among flowers and balloons" /><figcaption>Celebration</figcaption></figure>
+        <figure class="pol pol-4" data-cap="With the Buddha"><img src="assets/henzi/h2.jpg" alt="Henzi seated beside a Buddha statue" /><figcaption>With the Buddha</figcaption></figure>
+        <figure class="pol pol-5" data-cap="The guide"><img src="assets/henzi/h7.jpg" alt="Henzi seated in a garden" /><figcaption>The guide</figcaption></figure>
+        <figure class="pol pol-6" data-cap="In the hills"><img src="assets/henzi/h4.jpg" alt="Henzi sitting on a rock in the hills" /><figcaption>In the hills</figcaption></figure>
+        <figure class="pol pol-7" data-cap="Music"><img src="assets/henzi/h8.jpg" alt="Henzi playing a stringed instrument" /><figcaption>Music</figcaption></figure>
+        <figure class="pol pol-8" data-cap="On the road"><img src="assets/henzi/h5.jpg" alt="Henzi in a car" /><figcaption>On the road</figcaption></figure>
+      </div>
+      <header class="pg-head ab-head">
         <p class="script">About</p>
         <h1 class="mega">Henzi</h1>
+        <p class="ab-sub">Seeker &nbsp;·&nbsp; Guide &nbsp;·&nbsp; Ludhiana</p>
       </header>
+      <div class="ab-hint"><span></span>Scroll to read his story</div>
+    </div>
 
-      <div class="about-photos rv">
-        <figure class="ap ap-main"><img src="assets/henzi/h3.jpg" alt="Henzi" /></figure>
-        <figure class="ap ap-a"><img src="assets/henzi/h2.jpg" alt="Henzi meditating" /></figure>
-        <figure class="ap ap-b"><img src="assets/henzi/h4.jpg" alt="Henzi in the hills" /></figure>
+    <!-- story: a sticky frame whose photo changes with each chapter -->
+    <div class="ab-story">
+      <div class="ab-stick">
+        <div class="ab-frame">
+          <img class="ab-shot on" src="assets/henzi/h1.jpg" alt="" />
+          <img class="ab-shot" src="assets/henzi/h4.jpg" alt="" />
+          <img class="ab-shot" src="assets/henzi/h2.jpg" alt="" />
+          <img class="ab-shot" src="assets/henzi/g2.jpg" alt="" />
+        </div>
+        <div class="ab-count"><b>01</b> / 04</div>
       </div>
-
-      <div class="pg-grid two">
-        <article class="rv">
-          <h3>A Seeker</h3>
-          <p>Born on 29 January 1985 and raised in Ludhiana, Punjab, Henzi is an industrialist by profession and was a deeply curious child. Years of searching, practice and solitude — and the grace of his gurus — shaped a long journey of self-discovery.</p>
-        </article>
-        <article class="rv">
-          <h3>A Spiritual Guide</h3>
-          <p>Today he serves others through workshops and meditation sessions — warm, full of humour, and always guiding people towards their own inner strength rather than making them dependent on him.</p>
-        </article>
+      <div class="ab-chapters">
+        <article class="ab-ch on"><img class="ab-ch-img" src="assets/henzi/h1.jpg" alt="" /><small>01 — 1985</small><h3>A curious child</h3>
+          <p>Born on 29 January 1985 and raised in Ludhiana, Punjab, Henzi was a deeply curious child.</p></article>
+        <article class="ab-ch"><img class="ab-ch-img" src="assets/henzi/h4.jpg" alt="" /><small>02 — The search</small><h3>A seeker</h3>
+          <p>An industrialist by profession, he spent years searching, practising and in solitude — a long journey of self-discovery.</p></article>
+        <article class="ab-ch"><img class="ab-ch-img" src="assets/henzi/h2.jpg" alt="" /><small>03 — Grace</small><h3>Grace of his gurus</h3>
+          <p>That journey was shaped by the grace of his gurus — Anant Bir Ji, Guruji Nirmal Singh Ji Maharaj and Haidakhan Baba.</p></article>
+        <article class="ab-ch"><img class="ab-ch-img" src="assets/henzi/g2.jpg" alt="" /><small>04 — Today</small><h3>A spiritual guide</h3>
+          <p>Today he serves others through workshops and meditation sessions — warm, full of humour, and always guiding people towards their own inner strength rather than making them dependent on him.</p></article>
       </div>
+    </div>
 
+    <div class="ab-words"><p>Warm, full of humour, and always guiding people towards their own inner strength.</p></div>
+
+    <!-- glimpses: two endless strips, click a photo to open it -->
+    <div class="ab-glimpses">
       <h2 class="sec-title rv">Glimpses of Henzi</h2>
-      <div class="gallery rv">
-        <img src="assets/henzi/h1.jpg" alt="" /><img src="assets/henzi/h5.jpg" alt="" /><img src="assets/henzi/h6.jpg" alt="" /><img src="assets/henzi/h8.jpg" alt="" /><img src="assets/henzi/h2.jpg" alt="" /><img src="assets/henzi/h7.jpg" alt="" />
-      </div>
+      <div class="ab-row"><div class="ab-track"><button class="gl" data-src="assets/henzi/h1.jpg"><img src="assets/henzi/h1.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h3.jpg"><img src="assets/henzi/h3.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h6.jpg"><img src="assets/henzi/h6.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h2.jpg"><img src="assets/henzi/h2.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h7.jpg"><img src="assets/henzi/h7.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h4.jpg"><img src="assets/henzi/h4.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h8.jpg"><img src="assets/henzi/h8.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/h5.jpg"><img src="assets/henzi/h5.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h1.jpg"><img src="assets/henzi/h1.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h3.jpg"><img src="assets/henzi/h3.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h6.jpg"><img src="assets/henzi/h6.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h2.jpg"><img src="assets/henzi/h2.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h7.jpg"><img src="assets/henzi/h7.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h4.jpg"><img src="assets/henzi/h4.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h8.jpg"><img src="assets/henzi/h8.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/h5.jpg"><img src="assets/henzi/h5.jpg" alt="Glimpse of Henzi" /></button></div></div>
+      <div class="ab-row rev"><div class="ab-track"><button class="gl" data-src="assets/henzi/g1.jpg"><img src="assets/henzi/g1.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/g2.jpg"><img src="assets/henzi/g2.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/g3.jpg"><img src="assets/henzi/g3.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/g4.jpg"><img src="assets/henzi/g4.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/g5.jpg"><img src="assets/henzi/g5.jpg" alt="Glimpse of Henzi" /></button><button class="gl" data-src="assets/henzi/g6.jpg"><img src="assets/henzi/g6.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/g1.jpg"><img src="assets/henzi/g1.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/g2.jpg"><img src="assets/henzi/g2.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/g3.jpg"><img src="assets/henzi/g3.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/g4.jpg"><img src="assets/henzi/g4.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/g5.jpg"><img src="assets/henzi/g5.jpg" alt="Glimpse of Henzi" /></button><button class="gl" aria-hidden="true" tabindex="-1" data-src="assets/henzi/g6.jpg"><img src="assets/henzi/g6.jpg" alt="Glimpse of Henzi" /></button></div></div>
+    </div>
 
+    <div class="pg ab-rest">
       <h2 class="sec-title rv">Grace of Gurus</h2>
       <div class="pg-grid three">
-        <div class="card rv">
+        <div class="card tilt rv">
           <small>1947 — 2008</small>
           <h4>Anant Bir Ji</h4>
           <p>Born in Bakhar village, Sargodha district. His teachings centred on truth, forgiveness and one God.</p>
         </div>
-        <div class="card rv">
+        <div class="card tilt rv">
           <small>1952 — 2007</small>
           <h4>Guruji</h4>
           <p>Nirmal Singh Ji Maharaj, born in Dugri, Sangrur, Punjab — remembered for love, forgiveness and selfless service.</p>
         </div>
-        <div class="card rv">
+        <div class="card tilt rv">
           <small>1970 — 1984</small>
           <h4>Haidakhan Baba</h4>
           <p>“Bhole Baba”, who appeared near Haidakhan, Uttarakhand. He taught that we are all one — seva, karma yoga and Nama Japa of “Aum Namah Shivaye”.</p>
@@ -151,14 +177,22 @@
 
       <h2 class="sec-title rv">Words from seekers</h2>
       <div class="pg-grid three">
-        <blockquote class="card quote-card rv">“The best place and the best teacher for self realization I have met in my life.”<cite>— Dr. Renu</cite></blockquote>
-        <blockquote class="card quote-card rv">“If you want to meet yourself, then come to Henzienigma.”<cite>— Jatinder Ji</cite></blockquote>
-        <blockquote class="card quote-card rv">“True place.. Must visit.”<cite>— Rhea</cite></blockquote>
+        <blockquote class="card tilt quote-card rv">“The best place and the best teacher for self realization I have met in my life.”<cite>— Dr. Renu</cite></blockquote>
+        <blockquote class="card tilt quote-card rv">“If you want to meet yourself, then come to Henzienigma.”<cite>— Jatinder Ji</cite></blockquote>
+        <blockquote class="card tilt quote-card rv">“True place.. Must visit.”<cite>— Rhea</cite></blockquote>
       </div>
 
       <div class="pg-cta rv"><a href="#/book" class="box-btn" data-link>BOOK A SESSION</a><a href="#/meditation" class="text-link" data-link>Explore meditation →</a></div>
     </div>
   </section>
+
+  <a class="wa" href="https://wa.me/919815375455?text=Namaste%2C%20I%27d%20like%20to%20know%20about%20meditation%20sessions%20at%20Henzienigma."
+     target="_blank" rel="noopener" aria-label="Chat with Henzienigma on WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 6.9L3.1 29l6.5-1.9c1.9 1 4.1 1.6 6.4 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-4-.5-5.6-1.5l-.4-.2-3.9 1.1 1.1-3.7-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.8C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm6-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.4-.5-2.6-1.6-1-.8-1.6-1.9-1.8-2.2s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span>Chat with us</span>
+  </a>
+
+  <div id="lightbox" aria-hidden="true"><img alt="" /><button class="lb-x" aria-label="Close">✕</button></div>
 
   <!-- ============ MEDITATION ============ -->
   <section id="meditation" class="page paper">
@@ -179,6 +213,23 @@
           <p>A weekly follow-up session where different techniques are practised, followed by satsang and an open space to ask your questions.</p>
           <a href="#/contact" class="text-link" data-link>Know about the next session →</a>
         </article>
+      </div>
+
+      <div class="breathe rv">
+        <div class="br-text">
+          <small>TRY IT NOW</small>
+          <h3>Pause for a moment</h3>
+          <p>Follow the circle: breathe in as it grows, hold, and breathe out as it softens. Let a few slow breaths settle the mind.</p>
+          <div class="br-len" role="group" aria-label="Duration">
+            <button type="button" data-m="1" class="on">1 min</button><button type="button" data-m="3">3 min</button><button type="button" data-m="5">5 min</button>
+          </div>
+          <button type="button" class="br-go">BEGIN</button>
+        </div>
+        <div class="br-stage" aria-live="polite">
+          <div class="br-ring"></div>
+          <div class="br-orb"></div>
+          <div class="br-label"><b>Ready</b><span class="br-count"></span><em class="br-time">1:00</em></div>
+        </div>
       </div>
 
       <h2 class="sec-title rv">Techniques</h2>
@@ -256,7 +307,10 @@
             <li><b>Henzienigma</b>, Basant Avenue, Dugri, Ludhiana</li>
           </ul>
         </article>
-        <form class="card book-form rv">
+        <form class="card book-form rv" name="booking" method="POST" data-netlify="true" netlify-honeypot="company">
+          <input type="hidden" name="form-name" value="booking" />
+          <input type="hidden" name="slot" value="12:30 – 1:30 PM" />
+          <p class="hp"><label>Leave this empty<input name="company" tabindex="-1" autocomplete="off" /></label></p>
           <small>CHOOSE A TIME SLOT</small>
           <div class="slots">
             <button type="button" class="slot on">12:30 – 1:30 PM</button>
@@ -268,7 +322,8 @@
           <label>Preferred Saturday<input name="date" type="date" /></label>
           <label>What would you like help with?<textarea name="msg" rows="3"></textarea></label>
           <button class="box-btn" type="submit">SEND REQUEST</button>
-          <p class="form-note">This opens your email app with the details filled in, addressed to info@henzienigma.com.</p>
+          <p class="form-note">We'll call you back to confirm your Saturday slot.</p>
+          <div class="form-done" aria-live="polite"><h4>Thank you, <span></span>.</h4><p>Your request has reached Henzienigma. We'll call you on <b></b> to confirm your session.</p></div>
         </form>
       </div>
     </div>
@@ -302,6 +357,10 @@
           <p><a target="_blank" rel="noopener" href="https://www.facebook.com/Henzienigma-762521070512313/">Facebook page</a><br />
           <a target="_blank" rel="noopener" href="https://www.facebook.com/groups/370632666781822/">Facebook community group</a></p></div>
       </div>
+      <div class="c-map rv">
+        <iframe title="Map: Henzienigma, Basant Avenue, Dugri, Ludhiana" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Basant+Avenue,+Dugri,+Ludhiana,+Punjab&amp;z=15&amp;output=embed"></iframe>
+      </div>
       <div class="c-links rv">
         <a href="#/book" class="box-btn" data-link>BOOK A SESSION</a>
         <span class="c-foot">© Henzienigma. All rights reserved.</span>
@@ -311,12 +370,51 @@
 
   <!-- ============ MENU ============ -->
   <div id="menu">
-    <div class="m-cols">
-      <a class="m-col" href="#/meditation" data-link><div class="m-fig"><img data-img="1502082553048-f009c37129b9" alt="" /></div><small>Guided</small><b>Meditation</b><span class="m-num">1</span><span class="m-line"></span></a>
-      <a class="m-col" href="#/about" data-link><div class="m-fig"><img src="assets/henzi/h7.jpg" alt="Henzi" style="object-position:50% 20%" /></div><small>About</small><b>Henzi</b><span class="m-num">2</span><span class="m-line"></span></a>
-      <a class="m-col" href="#/book" data-link><div class="m-fig"><img src="assets/healing-sm.jpg" alt="" /></div><small>Personal</small><b>Healing</b><span class="m-num">3</span><span class="m-line"></span></a>
-      <a class="m-col" href="#/cause" data-link><div class="m-fig"><img src="assets/cause-kids-sm.jpg" alt="" /></div><small>Social</small><b>Cause</b><span class="m-num">4</span><span class="m-line"></span></a>
+    <div class="mn-glow"></div>
+    <div class="mn-grid">
+      <nav class="mn-list" aria-label="Main">
+        <a class="mn-item" href="#/meditation" data-link data-i="0">
+          <span class="mn-no">01</span><span class="mn-txt"><span class="mn-line">Guided <em>Meditation</em></span></span>
+          <span class="mn-tag">Learn to rest in the breath</span>
+        </a>
+        <a class="mn-item" href="#/about" data-link data-i="1">
+          <span class="mn-no">02</span><span class="mn-txt"><span class="mn-line">About <em>Henzi</em></span></span>
+          <span class="mn-tag">The seeker &amp; guide</span>
+        </a>
+        <a class="mn-item" href="#/book" data-link data-i="2">
+          <span class="mn-no">03</span><span class="mn-txt"><span class="mn-line">Personal <em>Healing</em></span></span>
+          <span class="mn-tag">One-to-one sessions</span>
+        </a>
+        <a class="mn-item" href="#/cause" data-link data-i="3">
+          <span class="mn-no">04</span><span class="mn-txt"><span class="mn-line">Social <em>Cause</em></span></span>
+          <span class="mn-tag">School of Education</span>
+        </a>
+        <div class="mn-small">
+          <a href="#/faq" data-link>FAQ</a><a href="#/contact" data-link>Contact</a><a href="#/book" data-link>Book a Session</a>
+        </div>
+      </nav>
+
+      <div class="mn-visual" aria-hidden="true">
+        <div class="mn-orb">
+          <img class="mn-pic on" data-img="1502082553048-f009c37129b9" alt="" />
+          <img class="mn-pic" src="assets/henzi/h7.jpg" alt="" style="object-position:50% 22%" />
+          <img class="mn-pic" src="assets/healing-sm.jpg" alt="" />
+          <img class="mn-pic" src="assets/cause-kids-sm.jpg" alt="" />
+        </div>
+        <svg class="mn-ring" viewBox="0 0 200 200">
+          <defs><path id="mnCircle" d="M100,100 m-91,0 a91,91 0 1,1 182,0 a91,91 0 1,1 -182,0" /></defs>
+          <text><textPath href="#mnCircle" textLength="571">HENZIENIGMA · MEDITATE · HEAL · SERVE · BE PRESENT · LET GO · </textPath></text>
+        </svg>
+        <p class="mn-caption">Sit, breathe, and come home to yourself.</p>
+      </div>
     </div>
+
+    <footer class="mn-foot">
+      <a href="mailto:info@henzienigma.com">info@henzienigma.com</a>
+      <a href="tel:+919815375455">+91 98153 75455</a>
+      <span>Basant Avenue, Dugri, Ludhiana</span>
+      <span class="mn-credit">Crafted by WottaCore Digital Solution</span>
+    </footer>
   </div>
 
   <!-- ============ INK TRANSITION ============ -->

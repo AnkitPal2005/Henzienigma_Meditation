@@ -10,7 +10,7 @@ const rand = (a, b) => a + Math.random() * (b - a);
 /* ---------- images ---------- */
 const IMG = (id, w) => `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
 $$("img[data-img]").forEach((img) => {
-  img.src = IMG(img.dataset.img, img.closest(".m-fig") ? 700 : 2200);
+  img.src = IMG(img.dataset.img, img.closest(".mn-orb") ? 900 : 2200);
 });
 
 /* =========================================================
@@ -262,7 +262,7 @@ const homeInteractive = () => entered && route() === "home" && !menuOpen;
 
 gsap.set(".iv-wrap", { opacity: 0, scale: 1.14 });
 gsap.set(".iv-shade", { opacity: 0 });
-gsap.set([".intro-top", ".enter", ".i-sound"], { autoAlpha: 0, y: 16 });
+gsap.set([".intro-top", ".enter", ".i-sound", ".enter-hint"], { autoAlpha: 0, y: 16 });
 document.body.classList.add("in-intro"); // the (invisible) header must not catch clicks over the intro
 gsap.set(".teach > *", { autoAlpha: 0 });
 
@@ -285,6 +285,7 @@ gsap.to(loadCount, {
 function introIn() {
   introVid?.play?.().catch(() => {});
   introMotes();
+  gsap.delayedCall(0.8, () => (introReady = true));
   gsap.timeline()
     .to("#loader", { autoAlpha: 0, duration: 0.6, onComplete: () => $("#loader").remove() })
     // the clip breathes in out of the dark
@@ -293,8 +294,18 @@ function introIn() {
     .to(".iv-shade", { opacity: 1, duration: 2 }, 0.6)
     .to(".intro-top", { autoAlpha: 1, y: 0, duration: 1.4, ease: "power3.out" }, 1.4)
     .add(() => cycleTeach(0), 2.0)
-    .to([".enter", ".i-sound"], { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.2 }, 2.5);
+    .to([".enter", ".i-sound", ".enter-hint"], { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.2 }, 2.5);
 }
+
+// any key enters the site (except modifiers, Tab and F-keys, so Ctrl+F5 etc. still work)
+let introReady = false;
+addEventListener("keydown", (e) => {
+  if (!introReady || entered || !$("#intro") || e.repeat) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || /^(Shift|Control|Alt|Meta|CapsLock|Tab|F\d{1,2})$/.test(e.key)) return;
+  if (e.target.closest?.(".i-sound") && (e.key === "Enter" || e.key === " ")) return; // let the sound button handle its own keys
+  e.preventDefault();
+  $(".enter").click();
+});
 
 $(".enter").addEventListener("click", () => {
   if (entered || $(".enter").dataset.used) return;
@@ -305,10 +316,11 @@ $(".enter").addEventListener("click", () => {
     onComplete() {
       $("#intro").remove();
       entered = true;
+      showWa();
       if (route() !== "home") showPage(route());
     },
   });
-  tl.to([".enter", ".teach", ".intro-top"], { autoAlpha: 0, y: -14, duration: 0.6, stagger: 0.06, ease: "power2.in" })
+  tl.to([".enter", ".enter-hint", ".teach", ".intro-top"], { autoAlpha: 0, y: -14, duration: 0.6, stagger: 0.06, ease: "power2.in" })
     .set("#home", { visibility: "visible" }, 0)
     .add(() => $("#home").classList.add("active"), 0)
     // dive into the light at the heart …
@@ -406,6 +418,7 @@ function showPage(name) {
     gsap.from(splitChars($(".pg-head .mega", page)), { yPercent: 60, autoAlpha: 0, duration: 1.3, stagger: 0.045, delay: 0.3, ease: "expo.out" });
     revealOnScroll(page);
   }
+  if (name === "about") aboutEnter();
 }
 
 window.addEventListener("hashchange", () => {
@@ -420,13 +433,12 @@ function menuToPage() {
   document.body.classList.remove("menu-open");
   $(".mb-txt").textContent = "MENU";
   $(".credits").classList.remove("open");
-  menu.classList.remove("hovering");
   gsap.timeline()
-    .to(".m-col", { y: -50, autoAlpha: 0, duration: 0.45, stagger: 0.04, ease: "power2.in" })
-    .to(".hdr-nav", { autoAlpha: 0, duration: 0.3 }, 0)
+    .to([".mn-line", ".mn-no"], { yPercent: -110, autoAlpha: 0, duration: 0.45, stagger: 0.03, ease: "power2.in" })
+    .to([".mn-visual", ".mn-small", ".mn-foot"], { autoAlpha: 0, duration: 0.4 }, 0)
     .add(() => showPage(route()), 0.2)          // page appears underneath the menu
     .to(menu, { autoAlpha: 0, duration: 0.8, ease: "power2.inOut" }, 0.25)
-    .set(".m-col", { y: 0, autoAlpha: 1 });
+    .set([".mn-line", ".mn-no", ".mn-visual", ".mn-small", ".mn-foot"], { yPercent: 0, autoAlpha: 1 });
 }
 $$("[data-link]").forEach((a) =>
   a.addEventListener("click", (e) => {
@@ -442,15 +454,28 @@ $$("[data-link]").forEach((a) =>
    ========================================================= */
 let menuOpen = false;
 const menu = $("#menu");
+// the menu opens as a circle of light growing out of the MENU button
+function menuOrigin() {
+  const r = $(".menu-btn").getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  menu.style.setProperty("--cx", x + "px"); menu.style.setProperty("--cy", y + "px");
+  return Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 40;
+}
 function openMenu() {
   menuOpen = true;
   document.body.classList.add("menu-open");
   $(".mb-txt").textContent = "CLOSE";
   $(".hdr").classList.remove("on-paper");
+  setMenuItem(0);
+  const far = menuOrigin();
+  gsap.killTweensOf(menu);
   gsap.timeline()
-    .to(menu, { autoAlpha: 1, duration: 0.5 })
-    .fromTo(".m-col", { y: 80, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.1, stagger: 0.08, ease: "expo.out" }, 0.1)
-    .fromTo(".hdr-nav", { autoAlpha: 0, y: -8 }, { autoAlpha: 1, y: 0, duration: 0.6 }, 0.3);
+    .set(menu, { autoAlpha: 1, "--r": "0px" })
+    .to(menu, { "--r": far + "px", duration: 1.1, ease: "power3.inOut" })
+    .fromTo(".mn-line", { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.07, ease: "expo.out" }, 0.45)
+    .fromTo(".mn-no", { autoAlpha: 0, x: -10 }, { autoAlpha: 1, x: 0, duration: 0.8, stagger: 0.07 }, 0.6)
+    .fromTo(".mn-visual", { scale: 0.85, autoAlpha: 0, rotate: -20 }, { scale: 1, autoAlpha: 1, rotate: 0, duration: 1.4, ease: "expo.out" }, 0.5)
+    .fromTo([".mn-small", ".mn-foot"], { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1 }, 0.9);
 }
 function closeMenu(instant = false) {
   menuOpen = false;
@@ -458,13 +483,131 @@ function closeMenu(instant = false) {
   $(".mb-txt").textContent = "MENU";
   $(".hdr").classList.toggle("on-paper", route() !== "home");
   $(".credits").classList.remove("open");
-  gsap.to(".hdr-nav", { autoAlpha: 0, duration: instant ? 0 : 0.3 });
-  gsap.to(menu, { autoAlpha: 0, duration: instant ? 0 : 0.6 });
+  gsap.killTweensOf(menu);
+  if (instant) return gsap.set(menu, { autoAlpha: 0, "--r": "0px" });
+  menuOrigin();
+  gsap.to(menu, { "--r": "0px", duration: 0.8, ease: "power3.inOut", onComplete: () => gsap.set(menu, { autoAlpha: 0 }) });
 }
+// hovering a destination swaps the picture in the orb
+const MN_CAPTIONS = [
+  "Sit, breathe, and come home to yourself.",
+  "Industrialist, seeker, and guide.",
+  "Counselling and healing, one to one.",
+  "Free schooling for children who need it most.",
+];
+function setMenuItem(i) {
+  $$(".mn-item").forEach((el, k) => el.classList.toggle("active", k === i));
+  $$(".mn-pic").forEach((el, k) => el.classList.toggle("on", k === i));
+  const cap = $(".mn-caption");
+  if (cap.textContent !== MN_CAPTIONS[i]) gsap.fromTo(cap, { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: 0.5, onStart: () => (cap.textContent = MN_CAPTIONS[i]) });
+}
+$$(".mn-item").forEach((el) => el.addEventListener("mouseenter", () => setMenuItem(+el.dataset.i)));
+$(".mn-list").addEventListener("mouseenter", () => $(".mn-list").classList.add("hovering"));
+$(".mn-list").addEventListener("mouseleave", () => $(".mn-list").classList.remove("hovering"));
 $(".menu-btn").addEventListener("click", () => (menuOpen ? closeMenu() : openMenu()));
-$(".m-cols").addEventListener("mouseover", () => menu.classList.add("hovering"));
-$(".m-cols").addEventListener("mouseleave", () => menu.classList.remove("hovering"));
 /* reveal blocks as they scroll into view inside a paper page */
+/* =========================================================
+   ABOUT PAGE — polaroid deck, sticky story, word light-up,
+   endless glimpses with lightbox, tilting cards
+   ========================================================= */
+const about = $("#about");
+const pols = $$(".pol");
+const abWords = (() => {
+  const p = $(".ab-words p");
+  p.innerHTML = p.textContent.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+  return $$(".w", p);
+})();
+const polRot = [-7, 5, -3, 4, 6, -5, 4, -4];
+const polDepth = [0.6, 1, 0.45, 0.8, 0.7, 1.1, 0.9, 0.5];
+const polX = pols.map((el) => gsap.quickTo(el, "x", { duration: 1.2, ease: "power3.out" }));
+const polY = pols.map((el) => gsap.quickTo(el, "y", { duration: 1.2, ease: "power3.out" }));
+let polMouse = { x: 0, y: 0 }, polDealt = false;
+function placePols() {
+  if (!polDealt) return;
+  const sc = about.scrollTop;
+  pols.forEach((el, i) => {
+    polX[i](polMouse.x * 26 * polDepth[i]);
+    polY[i](polMouse.y * 18 * polDepth[i] - sc * 0.35 * polDepth[i]);
+  });
+}
+function aboutEnter() {
+  polDealt = false;
+  // deal the photos out of a single stack in the middle of the screen
+  const hero = $(".ab-hero").getBoundingClientRect();
+  pols.forEach((el, i) => {
+    gsap.set(el, { x: 0, y: 0, rotate: polRot[i], clearProps: "opacity" });
+    const r = el.getBoundingClientRect();
+    gsap.set(el, { x: hero.width / 2 - (r.left - hero.left + r.width / 2), y: hero.height * 0.62 - (r.top - hero.top + r.height / 2), rotate: (i % 2 ? 4 : -4) * (i / 3), scale: 0.7, autoAlpha: 0 });
+  });
+  gsap.timeline({ delay: 0.5, onComplete: () => { polDealt = true; placePols(); } })
+    .to(pols, { autoAlpha: 1, duration: 0.3, stagger: 0.04 })
+    .to(pols, { x: 0, y: 0, scale: 1, rotate: (i) => polRot[i], duration: 1.3, stagger: 0.09, ease: "expo.out" }, 0.35);
+  gsap.from(".ab-sub", { autoAlpha: 0, y: 12, duration: 1, delay: 1.1 });
+  gsap.from(".ab-hint", { autoAlpha: 0, duration: 1, delay: 1.8 });
+  setChapter(0, true);
+  aboutScroll();
+}
+// story chapters: the one nearest the middle of the screen is "on"
+let chapter = 0;
+const shots = $$(".ab-shot"), chs = $$(".ab-ch");
+function setChapter(i, instant = false) {
+  if (i === chapter && !instant) return;
+  const prev = chapter; chapter = i;
+  chs.forEach((c, k) => c.classList.toggle("on", k === i));
+  $(".ab-count b").textContent = String(i + 1).padStart(2, "0");
+  if (instant) {
+    shots.forEach((sh, k) => { gsap.set(sh, { clipPath: k === i ? "inset(0% 0 0 0)" : "inset(100% 0 0 0)", zIndex: k === i ? 2 : 1, scale: 1 }); });
+    return;
+  }
+  const down = i > prev;
+  shots.forEach((sh) => gsap.set(sh, { zIndex: 1 }));
+  gsap.set(shots[prev], { zIndex: 1 });
+  gsap.fromTo(shots[i], { zIndex: 2, clipPath: down ? "inset(100% 0 0 0)" : "inset(0 0 100% 0)", scale: 1.15 },
+    { clipPath: "inset(0% 0 0% 0)", scale: 1, duration: 1.1, ease: "expo.inOut", overwrite: true });
+  gsap.fromTo(".ab-count b", { yPercent: down ? 100 : -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" });
+}
+function aboutScroll() {
+  placePols();
+  const vh = innerHeight, mid = vh / 2;
+  let best = 0, bestD = Infinity;
+  chs.forEach((c, k) => { const r = c.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - mid); if (d < bestD) { bestD = d; best = k; } });
+  setChapter(best);
+  // words light up as the sentence travels up the screen
+  const n = abWords.length;
+  const box = $(".ab-words").getBoundingClientRect();
+  const prog = Math.min(1, Math.max(0, (vh * 0.85 - box.top) / (vh * 0.6)));
+  abWords.forEach((w, k) => (w.style.opacity = k / n < prog ? 1 : 0.14));
+}
+about.addEventListener("scroll", () => requestAnimationFrame(aboutScroll), { passive: true });
+about.addEventListener("pointermove", (e) => {
+  polMouse = { x: e.clientX / innerWidth - 0.5, y: e.clientY / innerHeight - 0.5 };
+  placePols();
+});
+// lightbox for polaroids and glimpses
+const lb = $("#lightbox");
+function openLightbox(src) {
+  $("img", lb).src = src;
+  gsap.timeline()
+    .to(lb, { autoAlpha: 1, duration: 0.4 })
+    .fromTo($("img", lb), { scale: 0.85, y: 20 }, { scale: 1, y: 0, duration: 0.7, ease: "expo.out" }, 0);
+}
+const closeLightbox = () => gsap.to(lb, { autoAlpha: 0, duration: 0.35 });
+lb.addEventListener("click", closeLightbox);
+addEventListener("keydown", (e) => e.key === "Escape" && closeLightbox());
+$$(".gl").forEach((g) => g.addEventListener("click", () => openLightbox(g.dataset.src)));
+pols.forEach((el) => el.addEventListener("click", () => openLightbox($("img", el).src)));
+// cards lean towards the pointer
+$$(".card.tilt").forEach((c) => {
+  const rx = gsap.quickTo(c, "rotationX", { duration: 0.6, ease: "power3.out" });
+  const ry = gsap.quickTo(c, "rotationY", { duration: 0.6, ease: "power3.out" });
+  gsap.set(c, { transformPerspective: 800 });
+  c.addEventListener("pointermove", (e) => {
+    const r = c.getBoundingClientRect();
+    ry(((e.clientX - r.left) / r.width - 0.5) * 12); rx(-((e.clientY - r.top) / r.height - 0.5) * 12);
+  });
+  c.addEventListener("pointerleave", () => { rx(0); ry(0); });
+});
+
 function revealOnScroll(page) {
   const items = $$(".rv", page);
   gsap.set(items, { autoAlpha: 0, y: 40 });
@@ -517,22 +660,73 @@ $$(".faq-item").forEach((item) => {
    BOOK A SESSION (opens the visitor's email app)
    ========================================================= */
 $$(".slot").forEach((b) => b.addEventListener("click", () => {
+  $(".book-form [name=slot]").value = b.textContent;
   $$(".slot").forEach((x) => x.classList.remove("on"));
   b.classList.add("on");
 }));
-$(".book-form").addEventListener("submit", (e) => {
+// Booking: post to Netlify Forms in the background; if that isn't available
+// (e.g. the file opened locally), fall back to a pre-filled email.
+$(".book-form").addEventListener("submit", async (e) => {
   e.preventDefault();
-  const f = new FormData(e.target);
-  const body = [
-    `Name: ${f.get("name")}`,
-    `Phone: ${f.get("phone")}`,
-    `Preferred Saturday: ${f.get("date") || "-"}`,
-    `Time slot: ${$(".slot.on").textContent}`,
-    "",
-    f.get("msg") || "",
-  ].join("\n");
-  location.href = `mailto:info@henzienigma.com?subject=${encodeURIComponent("Counselling session request — " + f.get("name"))}&body=${encodeURIComponent(body)}`;
+  const form = e.target, f = new FormData(form), btn = $(".box-btn", form);
+  const mailto = () => {
+    const body = [`Name: ${f.get("name")}`, `Phone: ${f.get("phone")}`, `Preferred Saturday: ${f.get("date") || "-"}`, `Time slot: ${f.get("slot")}`, "", f.get("msg") || ""].join("\n");
+    location.href = `mailto:info@henzienigma.com?subject=${encodeURIComponent("Counselling session request — " + f.get("name"))}&body=${encodeURIComponent(body)}`;
+  };
+  if (location.protocol === "file:") return mailto();
+  btn.disabled = true; btn.textContent = "SENDING…";
+  try {
+    const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(f).toString() });
+    if (!res.ok) throw new Error(res.status);
+    $(".form-done h4 span", form).textContent = f.get("name");
+    $(".form-done b", form).textContent = f.get("phone");
+    form.classList.add("sent");
+    gsap.from(".form-done", { autoAlpha: 0, y: 16, duration: 0.8, ease: "power3.out" });
+  } catch {
+    btn.disabled = false; btn.textContent = "SEND REQUEST";
+    mailto();
+  }
 });
+
+/* ---------- WhatsApp button: shown once the site is entered ---------- */
+const showWa = () => gsap.to(".wa", { autoAlpha: 1, duration: 0.8, delay: 1 });
+
+/* ---------- breathing exercise (in 4 · hold 4 · out 6) ---------- */
+const breathe = (() => {
+  const orb = $(".br-orb"), label = $(".br-label b"), count = $(".br-count"), time = $(".br-time"), go = $(".br-go");
+  if (!orb) return { stop() {} };
+  let mins = 1, tl = null, ticker = null, endAt = 0;
+  const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, "0")}`;
+  const phase = (name, dur, scale) => (t) => t
+    .add(() => { label.textContent = name; })
+    .to(orb, { scale, duration: dur, ease: "sine.inOut",
+      onUpdate() { count.textContent = Math.max(1, Math.ceil(dur - this.time())); } });
+  function stop(done = false) {
+    tl?.kill(); tl = null; clearInterval(ticker);
+    go.textContent = "BEGIN";
+    gsap.to(orb, { scale: 0.45, duration: 1.2, ease: "sine.inOut" });
+    label.textContent = done ? "Well done" : "Ready"; count.textContent = done ? "Carry this calm with you" : "";
+    time.textContent = fmt(mins * 60);
+  }
+  function start() {
+    tl = gsap.timeline({ repeat: -1 });
+    [phase("Breathe in", 4, 1), phase("Hold", 4, 1), phase("Breathe out", 6, 0.45)].forEach((ph) => ph(tl));
+    endAt = Date.now() + mins * 60000;
+    go.textContent = "STOP";
+    ticker = setInterval(() => {
+      const left = Math.round((endAt - Date.now()) / 1000);
+      time.textContent = fmt(left);
+      if (left <= 0) stop(true);
+    }, 250);
+  }
+  go.addEventListener("click", () => (tl ? stop() : start()));
+  $$(".br-len button").forEach((b) => b.addEventListener("click", () => {
+    $$(".br-len button").forEach((x) => x.classList.toggle("on", x === b));
+    mins = +b.dataset.m; if (!tl) time.textContent = fmt(mins * 60);
+  }));
+  return { stop: () => tl && stop() };
+})();
+addEventListener("hashchange", () => route() !== "meditation" && breathe.stop());
 
 /* ---------- start ---------- */
 updateHud();
